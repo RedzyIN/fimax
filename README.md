@@ -1,139 +1,111 @@
-# FIMAX.ID - Website Pemesanan Tiket Bioskop
 
-Proyek ini dibuat sesuai UI/UX pada gambar:
-- Landing page FIMAX.ID
-- Sign in / Sign up
-- Beranda dengan film now playing
-- Halaman bioskop dan jadwal
-- Halaman film
-- Halaman makanan
-- Halaman akun
-- Modal detail film dan pembayaran
+# FIMAX.ID
 
-## Struktur Folder
+FIMAX.ID adalah prototype website pemesanan tiket bioskop berbasis web. Aplikasi ini menyediakan pengalaman simulasi pemesanan tiket, mulai dari melihat daftar film, memilih bioskop dan jadwal, hingga melihat bukti pembayaran.
+
+Proyek ini dikembangkan menggunakan HTML, CSS, dan JavaScript dengan menerapkan beberapa konsep struktur data dan algoritma.
+
+## Demo
+
+**Live Demo:** [FIMAX.ID](https://fimaxid.netlify.app/)
+
+**Repository:** https://github.com/RedzyIN/fimax
+
+## Fitur Utama
+
+### 1. Autentikasi Pengguna
+- Halaman Sign in dan Sign up.
+- Login menggunakan Google jika Google Client ID sudah dikonfigurasi.
+- Informasi pengguna tersimpan di browser.
+
+### 2. Beranda
+- Menampilkan daftar film yang sedang tayang.
+- Menyediakan akses cepat ke halaman bioskop, film, dan makanan.
+
+### 3. Informasi Bioskop
+- Menampilkan daftar bioskop di Makassar.
+- Menampilkan alamat bioskop.
+- Menampilkan film dan jadwal yang tersedia pada setiap bioskop.
+
+### 4. Pengelolaan Film
+- Menampilkan daftar film beserta poster, genre, durasi, rating, harga, dan sinopsis.
+- Menambahkan film baru.
+- Mengedit informasi film.
+- Menghapus data film.
+- Mengurutkan film berdasarkan judul, rating, dan durasi.
+
+### 5. Makanan dan Minuman
+- Menampilkan daftar makanan dan minuman.
+- Menambahkan menu baru.
+- Mengedit dan menghapus menu.
+- Menampilkan kategori, harga, dan stok.
+- Mengurutkan menu berdasarkan nama dan harga.
+
+### 6. Pemesanan Tiket
+- Melihat detail film.
+- Memilih jadwal tayang.
+- Menentukan jumlah tiket.
+- Memilih metode pembayaran.
+- Menampilkan QR pembayaran.
+- Menghasilkan bukti pembayaran yang dapat dicetak.
+- Menyimpan jadwal tiket pada halaman Jadwal Saya.
+
+### 7. Informasi Akun
+- Menampilkan informasi pengguna.
+- Menampilkan riwayat aktivitas.
+- Menampilkan antrean pembayaran.
+- Menyediakan fitur logout.
+
+## Teknologi
+
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+- Google Identity Services (opsional)
+- QR Code API
+
+## Struktur Data dan Algoritma
+
+Proyek ini menerapkan beberapa struktur data dan algoritma sebagai bagian dari pembelajaran:
+
+| Struktur Data / Algoritma | Penerapan |
+|---|---|
+| Dynamic Array | Mengelola data film dan makanan |
+| Linked List | Menyusun daftar bioskop |
+| Stack | Menyimpan riwayat aktivitas pengguna |
+| Queue | Mengelola antrean pembayaran |
+| Binary Search Tree | Mendukung pencarian judul film |
+| Bubble Sort | Mengurutkan data film dan makanan |
+| Linear Search | Mencari data berdasarkan kata kunci |
+
+## Struktur Proyek
 
 ```text
-fimaxid_web_app/
+fimax/
 ├── index.html
 ├── README.md
 └── assets/
     ├── css/
     │   └── style.css
     ├── js/
+    │   ├── app.js
+    │   ├── config.js
     │   ├── data-structures.js
-    │   ├── data.js
-    │   └── app.js
-    ├── img/
-    └── data/
+    │   └── data.js
+    └── img/
 ```
 
-## Ketentuan Tugas yang Dipenuhi
+## Penyimpanan Data
 
-### Bahasa Program
-- HTML
-- CSS
-- JavaScript
+FIMAX.ID menggunakan `localStorage` browser untuk menyimpan data film, makanan, informasi pengguna, dan jadwal tiket.
 
-### Fitur Minimal Program
-- Tambah data film dan makanan
-- Hapus data film dan makanan
-- Edit data film dan makanan
-- Tampilkan data film, bioskop, makanan, akun
-- Searching data melalui kolom pencarian navbar
-- Sorting data film dan makanan
+Artinya, data tersimpan pada browser dan perangkat yang digunakan. Data tersebut tidak menggunakan database terpusat.
 
-### Struktur Data yang Digunakan
-- Array: menyimpan data film dan makanan
-- Linked List: menyusun daftar bioskop
-- Stack: menyimpan riwayat aktivitas terakhir
-- Queue: menyimpan antrean pembayaran
-- Tree / Binary Search Tree: pencarian judul film
-- Sorting Algorithm: bubble sort
-- Searching Algorithm: linear search dan BST search
+## Catatan
 
-## Cara Menjalankan
+FIMAX.ID merupakan prototype aplikasi pemesanan tiket bioskop untuk demonstrasi fitur dan penerapan struktur data.
 
-1. Ekstrak folder.
-2. Buka file `index.html` di browser.
-3. Klik Sign up atau Sign in.
-4. Masuk ke halaman aplikasi dan coba semua fitur.
+Proses pembayaran masih berupa simulasi. QR Code yang ditampilkan berisi informasi transaksi dan belum terhubung dengan payment gateway atau sistem pembayaran sungguhan.
 
-Data edit/tambah/hapus akan tersimpan di `localStorage` browser.
-
-
-## Tambahan Fitur Versi Baru
-
-Fitur tambahan sudah ditambahkan tanpa menghapus fitur lama:
-
-- Login Google asli menggunakan Google Identity Services.
-- Pembayaran QR.
-- Bukti pembayaran yang bisa dicetak.
-- Jadwal film pengguna otomatis setelah pembayaran sukses.
-- Cover poster film asli pada kartu film.
-- Film tambahan baru:
-  - Gangster Merah
-  - Pilihan Rasa
-  - Acha 4 Chapter
-  - Ayah, Kemana Ini?
-- Poster Acha 4 Chapter ditampilkan pada banner beranda.
-
-## Cara Mengaktifkan Login Google Asli
-
-Karena Client ID Google harus dibuat oleh pemilik project, isi dulu file:
-
-```text
-assets/js/config.js
-```
-
-Ganti:
-
-```js
-GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID_HERE"
-```
-
-dengan Client ID Google asli dari Google Cloud Console.
-
-Setelah itu jalankan project melalui server lokal, misalnya:
-
-```bash
-python -m http.server 8000
-```
-
-Lalu buka:
-
-```text
-http://localhost:8000/fimaxid_web_app/
-```
-
-Catatan: Login Google asli biasanya tidak berjalan jika file dibuka langsung dengan `file:///`.
-
-
-## Kenapa poster belum muncul di browser lama?
-
-Kalau kamu sudah pernah membuka versi sebelumnya, browser menyimpan data film lama di `localStorage`.
-Versi ini sudah diberi auto-upgrade agar poster dan film baru tetap masuk.
-
-Kalau masih belum berubah, lakukan hard refresh:
-
-```text
-Ctrl + F5
-```
-
-Atau hapus data lama lewat Console browser:
-
-```js
-localStorage.removeItem("fimax_movies");
-location.reload();
-```
-
-
-## Fix poster ACHA
-
-Banner beranda memakai file:
-
-```text
-assets/img/acha-4-banner.png
-```
-
-Poster ini sudah diganti dengan poster ACHA horizontal yang benar.
-Jika browser masih menampilkan poster lama, tekan `Ctrl + F5`.
+Login Google memerlukan Google Client ID yang dikonfigurasi oleh pemilik proyek.
